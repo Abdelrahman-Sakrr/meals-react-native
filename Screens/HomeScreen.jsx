@@ -4,7 +4,6 @@ import { CATEGORIES } from "../dummy-data";
 
 function HomeScreen() {
   const cuisinesCategories = CATEGORIES;
-  console.log(cuisinesCategories);
   return (
     <View style={{ flex: 1, padding: 10 }}>
       <FlatList

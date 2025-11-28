@@ -6,6 +6,8 @@ import SettingsScreen from "./Screens/SettingsScreen";
 import { Ionicons } from "@expo/vector-icons";
 import CusinieMeals from "./Screens/CusinieMeals";
 import Meal from "./Screens/Meal";
+import FavoritesContextProvider from "./store/context/FavouritesContext";
+import Favorites from "./Screens/Favorites";
 
 const Stack = createNativeStackNavigator();
 const BottomTab = createBottomTabNavigator();
@@ -33,11 +35,12 @@ function BottomTabs() {
       <BottomTab.Screen
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings" size={size} color={color} />
+            <Ionicons name="star" size={size} color={color} />
           ),
+          title:"Favorites"
         }}
-        name="Settings"
-        component={SettingsScreen}
+        name="favorites"
+        component={Favorites}
       />
     </BottomTab.Navigator>
   );
@@ -46,26 +49,22 @@ function BottomTabs() {
 export default function Routes() {
   return (
     <NavigationContainer>
-      <Stack.Navigator
-        screenOptions={{
-          headerStyle: { backgroundColor: "#02398dff" },
-          headerTintColor: "white",
-        }}
-      >
-        <Stack.Screen
-          name="Main"
-          component={BottomTabs}
-          options={{ headerShown: false }}
-        />
-        <Stack.Screen
-          name="Meals"
-          component={CusinieMeals}
-        />
-        <Stack.Screen
-          name="oneMeal"
-          component={Meal}
-        />
-      </Stack.Navigator>
+      <FavoritesContextProvider>
+        <Stack.Navigator
+          screenOptions={{
+            headerStyle: { backgroundColor: "#02398dff" },
+            headerTintColor: "white",
+          }}
+        >
+          <Stack.Screen
+            name="Main"
+            component={BottomTabs}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen name="Meals" component={CusinieMeals} />
+          <Stack.Screen name="oneMeal" component={Meal} />
+        </Stack.Navigator>
+      </FavoritesContextProvider>
     </NavigationContainer>
   );
 }
